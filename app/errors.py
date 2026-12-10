@@ -9,19 +9,30 @@ logger = logging.getLogger(__name__)
 
 
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
-    """Runs when the request body doesn't match the Pydantic model."""
-    details = [f"{error['loc'][-1]}: {error['msg']}" for error in exc.errors()]
-    logger.warning("Validation failed on %s", request.url.path)
-    return JSONResponse(status_code=422, content={"error": "Invalid request", "details": details})
+    """Runs when the request data is wrong, like an empty or missing question."""
+    details = []
+    for error in exc.errors():
+        field = error["loc"][-1]
+        message = error["msg"]
+        details.append(f"{field}: {message}")
+
+    logger.warning("Bad request on %s", request.url.path)
+    return JSONResponse(
+        status_code=422,
+        content={"error": "Invalid request", "details": details},
+    )
 
 
 async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
-    """Runs for any unexpected error, so the client never sees internal details."""
+    """Runs when something breaks that we didn't expect."""
     logger.error("Unexpected error on %s", request.url.path, exc_info=exc)
-    return JSONResponse(status_code=500, content={"error": "Internal server error"})
+    return JSONResponse(
+        status_code=500,
+        content={"error": "Internal server error"},
+    )
 
 
 def register_exception_handlers(app: FastAPI) -> None:
-    """Connect the handlers above to the app."""
+    """Tell the app which function handles which error."""
     app.add_exception_handler(RequestValidationError, validation_error_handler)
     app.add_exception_handler(Exception, unhandled_error_handler)
