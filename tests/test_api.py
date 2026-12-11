@@ -20,13 +20,13 @@ def test_products_returns_list():
 
 
 def test_query_with_known_product():
-    response = client.post("/query", json={"question": "MX40 keeps losing connection"})
+    response = client.post("/query", json={"question": "P1 keeps losing connection"})
     assert response.status_code == 200
-    assert response.json()["matched_products"] == ["IntelliVue MX40"]
+    assert response.json()["matched_products"] == ["Product 1"]
 
 
 def test_query_without_known_product():
-    response = client.post("/query", json={"question": "Why is the monitor beeping?"})
+    response = client.post("/query", json={"question": "What does this do?"})
     assert response.status_code == 200
     assert response.json()["matched_products"] == []
 
