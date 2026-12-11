@@ -1,14 +1,17 @@
 """Starting point of the app."""
 from fastapi import FastAPI
 
-from app.api.routes import router
-from app.config import get_settings
+from app.config.logg_config import setup_logging
+from app.config.settings import get_settings
 from app.errors import register_exception_handlers
-from app.logging_config import setup_logging
+from app.router import health, products, query
 
 settings = get_settings()
 setup_logging(settings.log_level)
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
 register_exception_handlers(app)
-app.include_router(router)
+
+app.include_router(health.router)
+app.include_router(products.router)
+app.include_router(query.router)

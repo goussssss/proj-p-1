@@ -1,8 +1,8 @@
 """Tests for the centralized error handlers in app/errors.py."""
 from fastapi.testclient import TestClient
 
-from app.api.routes import get_assistant_service
 from app.main import app
+from app.services.assistant_service import get_assistant_service
 
 # raise_server_exceptions=False lets us see the 500 response instead of the test crashing
 client = TestClient(app, raise_server_exceptions=False)

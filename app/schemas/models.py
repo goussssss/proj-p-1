@@ -1,6 +1,8 @@
 """Pydantic models that define what the API accepts and returns."""
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.config.constants import QUESTION_MAX_LENGTH, QUESTION_MIN_LENGTH
+
 
 class HealthResponse(BaseModel):
     """What GET /health returns."""
@@ -32,7 +34,7 @@ class QueryRequest(BaseModel):
     # removes extra spaces, so "   " counts as empty and gets rejected
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    question: str = Field(min_length=3, max_length=500)
+    question: str = Field(min_length=QUESTION_MIN_LENGTH, max_length=QUESTION_MAX_LENGTH)
 
 
 class QueryResponse(BaseModel):

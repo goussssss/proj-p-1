@@ -5,6 +5,8 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.config.constants import INTERNAL_ERROR_MESSAGE, INVALID_REQUEST_MESSAGE
+
 logger = logging.getLogger(__name__)
 
 
@@ -19,7 +21,7 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
     logger.warning("Bad request on %s", request.url.path)
     return JSONResponse(
         status_code=422,
-        content={"error": "Invalid request", "details": details},
+        content={"error": INVALID_REQUEST_MESSAGE, "details": details},
     )
 
 
@@ -28,7 +30,7 @@ async def unhandled_error_handler(request: Request, exc: Exception) -> JSONRespo
     logger.error("Unexpected error on %s", request.url.path, exc_info=exc)
     return JSONResponse(
         status_code=500,
-        content={"error": "Internal server error"},
+        content={"error": INTERNAL_ERROR_MESSAGE},
     )
 
 
