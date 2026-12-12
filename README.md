@@ -54,14 +54,12 @@ I started by setting up the basics first: a virtual environment, the required pa
 - `config/constants.py` keeps fixed values like the product list, length limits and error messages in one place.
 - `config/logging_config.py` prints logs in JSON format so they are easy to read and search.
 - `errors.py` handles all errors in one place, so every error response looks the same.
+- `data/products.csv` – supported products, loaded by the service
 
-For this week, the answers from `/query` are fixed. The app checks if the question mentions a supported product code (like MX40) and replies based on that. No AI model is used yet.
+For this week, the answers from `/query` are fixed. The app checks if the question mentions a supported product code and replies based on that. No AI model is used yet.
 
-After the code was working, I wrote tests for all three endpoints and for error handling, including bad inputs like an empty question, and ran Pylint to make sure the code follows PEP 8. I used feature branches and merge requests on GitLab to add each part step by step.
 
 ## Learnings
-
-I come from an ECE background and this was my first time working with FastAPI and building a backend service, so most of this was new to me.
 
 - **FastAPI:** I learned how to create GET and POST endpoints and that FastAPI automatically creates API documentation at `/docs`, which made testing much easier.
 - **Pydantic:** I understood how models validate incoming data. For example, if the question is empty or missing, the request is rejected before it reaches my logic.

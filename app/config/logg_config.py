@@ -20,10 +20,16 @@ class JsonFormatter(logging.Formatter):
 
 
 def setup_logging(level: str) -> None:
-    """Print all logs to the terminal using the JSON format."""
+    """Set up the parent logger app. All child loggers app. use it"""
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
 
-    root_logger = logging.getLogger()
-    root_logger.handlers = [handler]
-    root_logger.setLevel(level.upper())
+    parent_logger = logging.getLogger("app")
+    parent_logger.handlers = [handler]
+    parent_logger.setLevel(level.upper())
+    parent_logger.propagate = False
+
+
+def get_logger(name: str) -> logging.Logger:
+    """Give a file its own logger. Names starting with "app." are children of the parent"""
+    return logging.getLogger(name)

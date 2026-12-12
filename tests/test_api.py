@@ -40,3 +40,4 @@ def test_query_blank_question_is_rejected():
 def test_query_missing_question_is_rejected():
     response = client.post("/query", json={})
     assert response.status_code == 422
+    

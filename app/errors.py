@@ -1,5 +1,5 @@
 """All error handling lives here, so every error response looks the same."""
-import logging
+from app.config.logg_config import get_logger
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.config.constants import INTERNAL_ERROR_MESSAGE, INVALID_REQUEST_MESSAGE
 
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

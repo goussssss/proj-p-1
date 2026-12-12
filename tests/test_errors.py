@@ -43,3 +43,4 @@ def test_unexpected_error_returns_500():
         app.dependency_overrides.clear()
     assert response.status_code == 500
     assert response.json() == {"error": "Internal server error"}
+    
